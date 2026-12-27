@@ -16,6 +16,10 @@ export const QARIS: Qari[] = [
   { cle: 'ghamdi', nom: 'Saad Al-Ghamdi', arabe: 'سعد الغامدي', lettre: 'غ', lieu: 'Arabie saoudite', teinte: '#A8D4F2', go: '2,9' },
   { cle: 'muaiqly', nom: 'Maher Al-Muaiqly', arabe: 'ماهر المعيقلي', lettre: 'ق', lieu: 'Arabie saoudite', teinte: '#F3BDC4', go: '1,4' },
   { cle: 'dussary', nom: 'Yasser Ad-Dussary', arabe: 'ياسر الدوسري', lettre: 'ي', lieu: 'Arabie saoudite', teinte: '#D6D2F7', go: '1,5', photo: { auteur: 'MAL MALDIVE', licence: 'CC BY-SA 4.0', lien: C + 'Yasser_Al-Dosari_(cropped).jpg' } },
+  { cle: 'shuraim', nom: 'Saoud Ash-Shuraim', arabe: 'سعود الشريم', lettre: 'ش', lieu: 'Arabie saoudite', teinte: '#F0D9A0', go: '1,1', photo: { auteur: 'Vice President’s Secretariat (Inde), 2012, recadrée', licence: 'GODL-India', lien: C + 'The_IMAM_of_Holy_Mosque_in_Makka_Al_Mukarramah%2C_Saudi_Arabia%2C_Sheikh_Dr._Saud_Bin_Ibrahem_Al_Shuraim_meeting_the_Vice_President%2C_Shri_Mohd._Hamid_Ansari%2C_in_New_Delhi_on_March_03%2C_2012.jpg' } },
+  { cle: 'shatri', nom: 'Abu Bakr Ash-Shatri', arabe: 'أبو بكر الشاطري', lettre: 'ط', lieu: 'Arabie saoudite', teinte: '#A6DDE8', go: '1,3' },
+  { cle: 'rifai', nom: 'Hani Ar-Rifai', arabe: 'هاني الرفاعي', lettre: 'ر', lieu: 'Arabie saoudite', teinte: '#F2B8A8', go: '2,2' },
+  { cle: 'tunaiji', nom: 'Khalifah At-Tunaiji', arabe: 'خليفة الطنيجي', lettre: 'ج', lieu: 'Émirats arabes unis', teinte: '#B8E0B4', go: '0,7' },
 ];
 export const qariDe = (cle: string) => QARIS.find((q) => q.cle === cle) ?? QARIS[0]!;
 /** Trait d'union insécable, pour ne pas couper « Al-Husary ». */

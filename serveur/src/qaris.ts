@@ -10,4 +10,8 @@ export const QARIS: Qari[] = [
   { cle: 'ghamdi', id: 13, motAMot: false },
   { cle: 'muaiqly', id: 159, motAMot: false },
   { cle: 'dussary', id: 97, motAMot: true },
+  { cle: 'shuraim', id: 10, motAMot: true },
+  { cle: 'shatri', id: 4, motAMot: true },
+  { cle: 'rifai', id: 5, motAMot: true },
+  { cle: 'tunaiji', id: 161, motAMot: true },
 ];

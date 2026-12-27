@@ -59,9 +59,9 @@ Décision du 27/12/2026 : compte **facultatif** (Supabase, projet `tilawa`, Pari
 
 ## État au 27/12/2026
 
-- Fait : écrans, serveur, 8 qaris, 114 sourates, traductions, hors ligne, compte, projet Android (jamais compilé ni essayé sur un téléphone).
+- Fait : écrans, serveur, 12 qaris, 114 sourates, traductions, hors ligne, compte, APK de test compilé (outils dans `D:\dev\android`), pas encore vérifié sur un téléphone.
 - L'audio passe par l'API publique de Quran.com, sans clé. Avant toute diffusion : demander les identifiants Quran Foundation et adapter `serveur/src/sources.ts`, seul fichier concerné. Vérifier aussi la règle « Content Sync » pour le minutage gardé hors ligne.
-- Saad Al-Ghamdi et Maher Al-Muaiqly : pas de minutage mot à mot, pas de photo libre trouvée. Leur minutage du verset 1 semble inclure la basmala.
+- Saad Al-Ghamdi et Maher Al-Muaiqly : pas de minutage mot à mot, pas de photo libre trouvée (idem pour Ash-Shatri, Ar-Rifai et At-Tunaiji). Leur minutage du verset 1 semble inclure la basmala.
 - Mises à jour : un envoi sur `main` republie le site (Vercel) et le paquet `maj/tilawa.zip` que l'application Android installe toute seule. Recompiler seulement si `app/android/`, `app/capacitor.config.json` ou un module Capacitor change.
 - Le dépôt est public : aucun secret dedans. La clé Supabase `sb_publishable_` est publique par conception, la sécurité vient des règles RLS (`supabase/migrations/`).
 
