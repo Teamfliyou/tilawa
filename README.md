@@ -51,6 +51,15 @@ npm run android
 4. Essayer : brancher le téléphone, débogage USB activé, puis ▶.
 5. Créer le fichier à installer : **Build > Generate Signed App Bundle or APK > APK**. Garder précieusement la clé de signature (`.jks`) et son mot de passe, hors de ce dossier : sans elle, plus de mise à jour possible de l'APK.
 
+### Publier un nouvel APK
+
+À chaque changement dans `app/android/`, GitHub compile un APK et essaie les widgets (onglet **Actions**, fichier `tilawa-essai`). Pour le publier :
+
+1. Augmenter `versionCode` et `versionName` dans `app/android/app/build.gradle` avant la compilation.
+2. Signer l'APK avec `apksigner` et **la même clé que les précédents** : `C:\Users\<nom>\.android\debug.keystore`. Garder une copie de ce fichier : sans lui, plus de mise à jour possible.
+3. Le déposer sous le nom `tilawa.apk` dans une nouvelle version, sur la page **Releases** de GitHub.
+4. Seulement ensuite, augmenter `APK_VERSION` dans `app/src/config.ts` et envoyer : les anciennes applications proposent alors de l'installer.
+
 ## Où est quoi
 
 | Dossier | Contenu |

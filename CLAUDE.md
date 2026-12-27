@@ -64,7 +64,7 @@ Décision du 27/12/2026 : compte **facultatif** (Supabase, projet `tilawa`, Pari
 - Saad Al-Ghamdi et Maher Al-Muaiqly : pas de minutage mot à mot, pas de photo libre trouvée (idem pour Ash-Shatri, Ar-Rifai, At-Tunaiji et Al-Jalil). Leur minutage du verset 1 semble inclure la basmala.
 - Mises à jour : un envoi sur `main` republie le site (Vercel) et le paquet `maj/tilawa.zip` que l'application Android installe toute seule. Recompiler seulement si `app/android/`, `app/capacitor.config.json` ou un module Capacitor change.
 - Le dépôt est public : aucun secret dedans. La clé Supabase `sb_publishable_` est publique par conception, la sécurité vient des règles RLS (`supabase/migrations/`).
-- Widgets Android (version 1.1, `versionCode` 2) : écrits le 27/12/2026, **jamais compilés ni essayés**. Partie native dans `app/android/app/src/main/java/fr/teamfliyou/tilawa/widgets/`, partie web dans `app/src/widgets.ts`. Ils n'arrivent sur un téléphone qu'avec un nouvel APK, pas par la mise à jour automatique.
+- Widgets Android (version 1.1, `versionCode` 2) : publiés le 27/12/2026, essayés sur Android 15 virtuel (`WidgetsTest`), pas encore sur un vrai téléphone. Partie native dans `app/android/app/src/main/java/fr/teamfliyou/tilawa/widgets/`, partie web dans `app/src/widgets.ts`. Ils n'arrivent sur un téléphone qu'avec un nouvel APK, pas par la mise à jour automatique.
 
 ## Vérifications
 
