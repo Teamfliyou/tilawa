@@ -1,11 +1,12 @@
-# Compile un APK d'essai. Il n'a pas la clé de signature habituelle :
-# il ne peut pas s'installer par-dessus une application Tilawa déjà installée.
+# Compile un APK et essaie les widgets sur un téléphone virtuel.
+# L'APK produit ici n'a pas la clé de signature habituelle : il ne s'installe pas par-dessus
+# une application Tilawa déjà installée. Voir README.md pour le signer et le publier.
 name: APK d'essai
 
 on:
   workflow_dispatch:
   push:
-    branches: [main]
+    branches: [main, 'apk/**']
     paths:
       - 'app/android/**'
       - 'app/capacitor.config.json'
@@ -43,10 +44,54 @@ jobs:
         run: npm run android
       - name: Compiler
         working-directory: app/android
-        run: bash ./gradlew --no-daemon --console=plain :app:assembleDebug
+        run: bash ./gradlew --no-daemon --console=plain :app:assembleDebug :app:assembleDebugAndroidTest
       - uses: actions/upload-artifact@v4
         with:
           name: tilawa-essai
           path: app/android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 14
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tilawa-tests
+          path: app/android/app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
+          if-no-files-found: error
+          retention-days: 3
+
+  essayer:
+    needs: compiler
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: tilawa-*
+          merge-multiple: true
+      - name: Autoriser l'accélération du téléphone virtuel
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          arch: x86_64
+          target: google_apis
+          profile: pixel_6
+          disable-animations: true
+          script: |
+            adb install app-debug.apk
+            adb install app-debug-androidTest.apk
+            adb shell am instrument -w -e class fr.teamfliyou.tilawa.widgets.WidgetsTest fr.teamfliyou.tilawa.test/androidx.test.runner.AndroidJUnitRunner | tee resultat.txt
+            adb logcat -d > journal.txt
+            adb pull /sdcard/Android/data/fr.teamfliyou.tilawa/files captures || true
+            grep -q '^OK (' resultat.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: resultat-essai
+          path: |
+            resultat.txt
+            journal.txt
+            captures/**
+          retention-days: 7

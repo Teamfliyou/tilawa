@@ -5,6 +5,8 @@ import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.content.pm.PackageManager;
+import androidx.core.content.pm.PackageInfoCompat;
 import com.getcapacitor.JSArray;
 import com.getcapacitor.JSObject;
 import com.getcapacitor.Plugin;
@@ -77,7 +79,11 @@ public class WidgetsPlugin extends Plugin {
     public void preparer(PluginCall call) {
         JSArray qaris = call.getArray("qaris");
         if (qaris != null) Donnees.retenirQaris(getContext(), qaris.toString());
-        call.resolve(new JSObject().put("qari", Donnees.prefs(getContext()).getString("qariVoulu", null)));
+        long version = 0;
+        try {
+            version = PackageInfoCompat.getLongVersionCode(getContext().getPackageManager().getPackageInfo(getContext().getPackageName(), 0));
+        } catch (PackageManager.NameNotFoundException ignore) {}
+        call.resolve(new JSObject().put("version", version).put("qari", Donnees.prefs(getContext()).getString("qariVoulu", null)));
     }
 
     @PluginMethod

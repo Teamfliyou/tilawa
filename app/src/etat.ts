@@ -24,6 +24,8 @@ export interface Etat {
   tel: { cle: string; actif: boolean; sourate: number; part: number; file: number[]; erreur: string } | null;
   compte: { email: string } | null; synchro: '' | 'encours' | 'ok' | 'erreur'; nouveauMotDePasse: boolean;
   maj: (() => void) | null;
+  /** Un APK plus récent existe : `annonce` montre le bandeau, `dispo` seulement la section des réglages. */
+  apk: '' | 'dispo' | 'annonce';
 }
 
 export const REGLAGES: Reglages = { decor: 'nuit', effets: 'doux', assombrir: 30, langues: ['ar', 'fr'], taille: 100, place: 'centre', lumiere: 'mot', teinte: 0, halo: 70, vitesse: 1 };
@@ -56,7 +58,7 @@ let etat: Etat = {
   ecran: m.qari ? 'sourates' : 'qari', qari: QARIS.some((q) => q.cle === m.qari) ? (m.qari as string) : QARIS[0]!.cle,
   favoris: validerFavoris(m.favoris), reglages: validerReglages(m.reglages), position, modifieLe: Number(m.modifieLe) || 0,
   sourate: position?.sourate ?? 1, versets: [], textes: null, joue: false, charge: false, erreur: '', repete: false, i: 0, mot: -1, temps: 0, duree: 0,
-  panneau: '', epure: false, perso: null, extrait: null, locaux: {}, tel: null, compte: null, synchro: '', nouveauMotDePasse: false, maj: null,
+  panneau: '', epure: false, perso: null, extrait: null, locaux: {}, tel: null, compte: null, synchro: '', nouveauMotDePasse: false, maj: null, apk: '',
 };
 const abonnes = new Set<() => void>();
 export const lireEtat = () => etat;

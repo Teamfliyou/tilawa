@@ -1,4 +1,5 @@
 import { Capacitor, registerPlugin, type PluginListenerHandle } from '@capacitor/core';
+import { APK_VERSION, NATIF } from './config';
 import { abonner, aller, changer, lireEtat, validerQari } from './etat';
 import { basculer, changerVoix, ouvrir, sauter } from './lecteur';
 import { QARIS } from './qaris';
@@ -8,7 +9,7 @@ interface Commande { action: 'basculer' | 'precedent' | 'suivant' | 'ouvrir' | '
 interface EtatWidget { qari: string; sourate: number; verset: number; joue: boolean; commence: boolean; favoris: number[] }
 export type GenreWidget = 'lecteur' | 'sourates' | 'raccourci';
 interface Pont {
-  preparer(o: { qaris: { cle: string; nom: string; lettre: string; teinte: string }[] }): Promise<{ qari?: string | null }>;
+  preparer(o: { qaris: { cle: string; nom: string; lettre: string; teinte: string }[] }): Promise<{ version: number; qari?: string | null }>;
   publier(o: EtatWidget): Promise<void>;
   epingler(o: { genre: GenreWidget }): Promise<{ ok: boolean }>;
   addListener(nom: 'commande', f: (c: Commande) => void): Promise<PluginListenerHandle>;
@@ -41,8 +42,10 @@ function obeir(c: Commande) {
 }
 
 export async function brancherWidgets() {
-  if (!WIDGETS) return;
-  const { qari } = await pont.preparer({ qaris: QARIS.map(({ cle, nom, lettre, teinte }) => ({ cle, nom, lettre, teinte })) });
+  // Les APK d'avant les widgets portent le numéro 1.
+  if (!WIDGETS) { if (NATIF) changer({ apk: 'annonce' }); return; }
+  const { version, qari } =await pont.preparer({ qaris: QARIS.map(({ cle, nom, lettre, teinte }) => ({ cle, nom, lettre, teinte })) });
+  if (version < APK_VERSION) changer({ apk: 'annonce' });
   if (connu(qari)) changerVoix(qari);
   let dernier = '', attente = 0;
   const publier = () => {

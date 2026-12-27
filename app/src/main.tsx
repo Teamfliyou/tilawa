@@ -13,7 +13,7 @@ import { Plus } from './ecrans/Plus';
 import { Sourates } from './ecrans/Sourates';
 import { Telechargement } from './ecrans/Telechargement';
 import { arreterExtrait, basculer, brancherMedia, sauter } from './lecteur';
-import { changer, lireEtat, regler, useEtat } from './etat';
+import { aller, changer, lireEtat, regler, useEtat } from './etat';
 import { demarrerMajs } from './majs';
 import { relire } from './telechargements';
 import { brancherWidgets } from './widgets';
@@ -30,6 +30,7 @@ function App() {
       {e.ecran === 'lecteur' && <Lecteur largeur={largeur} />}
       {e.ecran === 'plus' && <Plus />}
       {e.maj && e.ecran !== 'lecteur' && <div className="maj" role="status"><span>Une nouvelle version est prête.</span><button className="btn principal petit" onClick={e.maj}>Mettre à jour</button><button className="lien" onClick={() => changer({ maj: null })}>Plus tard</button></div>}
+      {e.apk === 'annonce' && !e.maj && (e.ecran === 'sourates' || e.ecran === 'qari') && <div className="maj" role="status"><span>Une nouvelle application est à installer, avec des widgets. Rien n’est effacé.</span><button className="btn principal petit" onClick={() => { changer({ apk: 'dispo' }); aller('plus'); }}>Voir</button><button className="lien" onClick={() => changer({ apk: 'dispo' })}>Plus tard</button></div>}
     </main>
   );
 }
