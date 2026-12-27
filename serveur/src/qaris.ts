@@ -14,4 +14,6 @@ export const QARIS: Qari[] = [
   { cle: 'shatri', id: 4, motAMot: true },
   { cle: 'rifai', id: 5, motAMot: true },
   { cle: 'tunaiji', id: 161, motAMot: true },
+  // Absent de leur liste publique, mais complet (114 sourates, minutage mot à mot).
+  { cle: 'jalil', id: 170, motAMot: true },
 ];

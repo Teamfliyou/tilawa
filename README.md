@@ -4,7 +4,7 @@
 
 Écouter le Coran, avec la lumière qui suit chaque mot récité. Site web et application Android, un seul code.
 
-- 12 récitateurs, avec un extrait et une photo quand il en existe une libre de droits
+- 13 récitateurs, avec un extrait et une photo quand il en existe une libre de droits
 - 114 sourates, en arabe, phonétique, français et anglais
 - Écoute hors ligne, six décors animés, ou votre propre photo ou vidéo
 - Compte facultatif pour retrouver favoris, réglages et position partout

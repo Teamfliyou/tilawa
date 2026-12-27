@@ -20,6 +20,7 @@ export const QARIS: Qari[] = [
   { cle: 'shatri', nom: 'Abu Bakr Ash-Shatri', arabe: 'أبو بكر الشاطري', lettre: 'ط', lieu: 'Arabie saoudite', teinte: '#A6DDE8', go: '1,3' },
   { cle: 'rifai', nom: 'Hani Ar-Rifai', arabe: 'هاني الرفاعي', lettre: 'ر', lieu: 'Arabie saoudite', teinte: '#F2B8A8', go: '2,2' },
   { cle: 'tunaiji', nom: 'Khalifah At-Tunaiji', arabe: 'خليفة الطنيجي', lettre: 'ج', lieu: 'Émirats arabes unis', teinte: '#B8E0B4', go: '0,7' },
+  { cle: 'jalil', nom: 'Khalid Al-Jalil', arabe: 'خالد الجليل', lettre: 'خ', lieu: 'Arabie saoudite', teinte: '#E8B8D0', go: '1,0' },
 ];
 export const qariDe = (cle: string) => QARIS.find((q) => q.cle === cle) ?? QARIS[0]!;
 /** Trait d'union insécable, pour ne pas couper « Al-Husary ». */
