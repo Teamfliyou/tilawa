@@ -138,8 +138,8 @@ public class WidgetsTest {
     private void ligne(View widget, int i) {
         inst.runOnMainSync(() -> {
             ListView l = widget.findViewById(R.id.w_liste);
-            View v = l.getChildAt(i - l.getFirstVisiblePosition()).findViewById(R.id.w_ligne);
-            assertTrue("ligne sans action", v.callOnClick());
+            // Dans un widget, c'est la liste qui reçoit le toucher d'une ligne.
+            assertTrue("ligne sans action", l.performItemClick(l.getChildAt(i - l.getFirstVisiblePosition()), i, l.getItemIdAtPosition(i)));
         });
     }
 
