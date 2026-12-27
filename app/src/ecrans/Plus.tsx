@@ -15,7 +15,7 @@ export function Plus() {
       <header className="plus-tete"><button className="rond clair" onClick={() => aller('sourates')} aria-label="Retour aux sourates"><Trait d={D.retour} e={2} /></button><h1>Compte et réglages</h1></header>
       {e.apk && <section className="carte"><h2>Nouvelle application</h2>
         <p>Elle ajoute des widgets à votre écran d’accueil. Vos téléchargements, favoris et réglages sont gardés.</p>
-        <p>1. Touchez « Télécharger » : votre navigateur s’ouvre.<br />2. Ouvrez le fichier tilawa.apk. Si Android le demande, autorisez l’installation depuis ce navigateur.<br />3. Touchez « Mettre à jour ». Ne désinstallez pas Tilawa avant.</p>
+        <p>1. Le téléchargement se fait dans votre navigateur. S’il n’a pas démarré, touchez « Télécharger ».<br />2. Ouvrez le fichier tilawa.apk. Si Android le demande, autorisez l’installation depuis ce navigateur.<br />3. Touchez « Mettre à jour ». Ne désinstallez pas Tilawa avant.</p>
         <a className="btn principal" style={{ display: 'grid', placeItems: 'center', textDecoration: 'none', color: 'var(--nuit)' }} href={APK_ADRESSE} target="_blank" rel="noreferrer">Télécharger</a></section>}
       <section className="carte"><h2>Mon compte</h2><Compte /></section>
       <section className="carte">
