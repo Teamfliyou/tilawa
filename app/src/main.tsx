@@ -14,6 +14,7 @@ import { Telechargement } from './ecrans/Telechargement';
 import { APK_ADRESSE } from './config';
 import { arreterExtrait, basculer, brancherMedia, sauter } from './lecteur';
 import { aller, changer, lireEtat, regler, useEtat } from './etat';
+import { brancherEcoutes } from './ecoutes';
 import { demarrerMajs } from './majs';
 import { relire } from './telechargements';
 import { brancherWidgets } from './widgets';
@@ -53,6 +54,7 @@ async function demarrer() {
   if (lireEtat().ecran === 'lecteur') changer({ ecran: 'sourates' });
   racine.render(<StrictMode><App /></StrictMode>);
   brancherMedia();
+  brancherEcoutes();
   brancherWidgets().catch(() => { /* l'application marche sans */ });
   // L'ancienne version proposait un compte : on efface sa session gardée sur l'appareil.
   localStorage.removeItem('tilawa-session'); localStorage.removeItem('tilawa-compte');

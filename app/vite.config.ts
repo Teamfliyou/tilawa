@@ -11,6 +11,9 @@ import { QARIS } from './src/qaris';
 // Numéro croissant : l'application Android n'installe que ce qui est plus récent qu'elle.
 const BUILD = Math.floor(Date.now() / 60_000);
 
+/** La page /admin n'existe que sur le site : ni dans l'application Android, ni gardée hors ligne. */
+const PAGE_ADMIN = /^(admin\.html|assets\/admin-.*)$/;
+
 /** Emballe le site dans maj/ : c'est ce que le téléphone télécharge pour se mettre à jour. */
 function paquetAndroid(): Plugin {
   return {
@@ -25,7 +28,7 @@ function paquetAndroid(): Plugin {
         const parcourir = (d: string) => {
           for (const nom of readdirSync(d)) {
             const p = join(d, nom), rel = relative(dist, p).replaceAll('\\', '/');
-            if (rel === 'maj' || /^(sw|workbox-.*|registerSW)\.js$/.test(rel)) continue;
+            if (rel === 'maj' || PAGE_ADMIN.test(rel) || /^(sw|workbox-.*|registerSW)\.js$/.test(rel)) continue;
             if (statSync(p).isDirectory()) parcourir(p); else fichiers[rel] = readFileSync(p);
           }
         };
@@ -62,6 +65,7 @@ function listesWidgets(): Plugin {
 export default defineConfig({
   define: { __BUILD__: JSON.stringify(BUILD) },
   server: { fs: { allow: ['..'] }, proxy: { '/api': 'http://127.0.0.1:8787' } },
+  build: { rolldownOptions: { input: ['index.html', 'admin.html'] } },
   plugins: [
     react(),
     listesWidgets(),
@@ -79,9 +83,9 @@ export default defineConfig({
       },
       workbox: {
         globPatterns: ['**/*.{js,css,html,json,woff2,webp,svg,png}'],
-        globIgnores: ['maj/**', 'widgets.json'],
+        globIgnores: ['maj/**', 'widgets.json', 'admin.html', 'assets/admin-*'],
         maximumFileSizeToCacheInBytes: 3_000_000,
-        navigateFallbackDenylist: [/^\/api\//, /^\/maj\//],
+        navigateFallbackDenylist: [/^\/api\//, /^\/maj\//, /^\/admin/],
       },
     }),
     paquetAndroid(),
