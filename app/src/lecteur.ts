@@ -2,7 +2,6 @@ import { MediaSession } from '@capgo/capacitor-media-session';
 import { lireRecitation, lireTextes, type Recitation } from './api';
 import { NATIF, SITE } from './config';
 import { CORAN } from './coran';
-import { avancer, nouvelleEcoute, reprendreMesure } from './ecoutes';
 import { changer, lireEtat, validerQari, type Verset } from './etat';
 import { qariDe } from './qaris';
 import { sourceLocale } from './telechargements';
@@ -54,9 +53,7 @@ function suivre() {
 }
 
 son.addEventListener('play', () => { changer({ joue: true }); suivre(); etatMedia(); });
-son.addEventListener('timeupdate', () => avancer(son));
-son.addEventListener('seeking', () => reprendreMesure(son));
-son.addEventListener('pause', () => { avancer(son); changer({ joue: false }); etatMedia(); });
+son.addEventListener('pause', () => { changer({ joue: false }); etatMedia(); });
 son.addEventListener('waiting', () => changer({ charge: true }));
 son.addEventListener('playing', () => changer({ charge: false, erreur: '' }));
 son.addEventListener('loadedmetadata', () => { changer({ duree: Number.isFinite(son.duration) ? son.duration : 0 }); });
@@ -80,7 +77,6 @@ export async function ouvrir(sourate: number, verset = 0, jouer = true) {
     urlLocale = locale?.startsWith('blob:') ? locale : '';
     son.src = locale ?? r.audio;
     chargee = `${qari}:${sourate}`;
-    nouvelleEcoute(sourate, qari);
     son.defaultPlaybackRate = son.playbackRate = lireEtat().reglages.vitesse;
     const de = i > 0 ? versets[i]!.de : 0;
     if (de) son.currentTime = de + 0.01;

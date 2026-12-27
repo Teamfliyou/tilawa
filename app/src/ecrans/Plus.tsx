@@ -40,8 +40,7 @@ export function Plus() {
         <h3>Polices</h3>
         <p>Amiri, Amiri Quran et Instrument Sans, licence SIL OFL 1.1.</p>
         <h3>Vie privée</h3>
-        <p>Aucune publicité, aucun compte. Vos favoris, réglages et votre position restent sur l’appareil.</p>
-        <p>Pour savoir ce qui est écouté, l’application envoie des totaux anonymes : le jour, la sourate, le récitateur, la durée et le type d’application (site ou Android). Nous n’enregistrons ni nom, ni adresse IP, ni identifiant d’appareil.</p>
+        <p>Aucune publicité, aucun suivi. Vos favoris, réglages et votre position restent sur l’appareil.</p>
         <p className="aide">Version 1.0.{BUILD}</p>
       </section>
     </div></div>

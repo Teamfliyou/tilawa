@@ -8,7 +8,7 @@
 - 114 sourates, en arabe, phonétique, français et anglais
 - Écoute hors ligne, six décors animés, ou votre propre photo ou vidéo
 - Sur Android, trois widgets : lecteur, toutes les sourates, ma sourate (à partir de l'APK 1.1)
-- Sans compte ni inscription : favoris, réglages et position restent sur l’appareil
+- Sans compte ni inscription : tout reste sur l’appareil
 
 ## Lancer sur son ordinateur
 
@@ -36,19 +36,6 @@ git push
 | Android | L'application télécharge la nouvelle version à son ouverture et l'installe au démarrage suivant, sans repasser par l'APK. |
 
 Il faut recompiler l'APK seulement si on touche à `app/android/`, à `app/capacitor.config.json` ou à un module `@capacitor` ou `@capgo`.
-
-## Voir les écoutes (`/admin`)
-
-https://tilawa-tan.vercel.app/admin montre le temps écouté, les moyennes par jour et par écoute, les sourates et les récitateurs. Ce sont des totaux anonymes : aucun nom, aucune adresse IP, aucun identifiant d'appareil n'est enregistré, donc le nombre de personnes n'est pas connu. Une écoute compte après 10 secondes ; hors ligne, elle est envoyée au retour de la connexion.
-
-À régler une fois dans Vercel, **Settings > Environment Variables**, puis republier :
-
-| Variable | Valeur |
-|---|---|
-| `SUPABASE_SECRET_KEY` | Une clé secrète `sb_secret_...` du projet Supabase `tilawa` (**Settings > API Keys**) |
-| `ADMIN_MOT_DE_PASSE` | Un mot de passe d'au moins 16 caractères, utilisé nulle part ailleurs |
-
-Sans la première, rien n'est compté. Sans la seconde, la page reste fermée. Ne jamais les écrire dans le code : le dépôt est public.
 
 ## Compiler l'application Android
 
@@ -81,7 +68,7 @@ npm run android
 | `serveur/` | Le serveur Node.js (Fastify) : minutage et traductions |
 | `api/` | Le même serveur, version Vercel |
 | `donnees/` | Le texte du Coran, à ne jamais modifier (`npm run verifier`) |
-| `supabase/` | La base : totaux d'écoute anonymes (`ecoutes_jour`), et l'ancien compte, inutilisé |
+| `supabase/` | La base de l’ancien compte, que l’application n’utilise plus |
 | `design/` | La maquette d'origine |
 
 | Donnée | Où elle est gardée |
@@ -89,7 +76,6 @@ npm run android
 | Code | GitHub |
 | Audio | Chez QuranicAudio ; sur l'appareil si on le télécharge |
 | Favoris, réglages, position | Sur l'appareil |
-| Totaux d'écoute anonymes | Supabase, table `ecoutes_jour` |
 
 ## Ajouter une photo de récitateur
 
