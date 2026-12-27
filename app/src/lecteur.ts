@@ -2,7 +2,7 @@ import { MediaSession } from '@capgo/capacitor-media-session';
 import { lireRecitation, lireTextes, type Recitation } from './api';
 import { NATIF, SITE } from './config';
 import { CORAN } from './coran';
-import { changer, lireEtat, type Verset } from './etat';
+import { changer, lireEtat, validerQari, type Verset } from './etat';
 import { qariDe } from './qaris';
 import { sourceLocale } from './telechargements';
 
@@ -109,6 +109,17 @@ export function vitesse(v: number) { son.playbackRate = v; etatMedia(); }
 export function oublierSource() {
   jeton++; chargee = ''; son.pause(); son.removeAttribute('src'); son.load();
   changer({ versets: [], textes: null, charge: false, joue: false, i: 0, mot: -1, temps: 0, duree: 0 });
+}
+
+/** Changement de voix depuis un widget : l'écoute en cours continue au même verset. */
+export function changerVoix(qari: string) {
+  const e = lireEtat();
+  if (qari === e.qari) return;
+  const suite = e.joue || e.charge;
+  changer({ qari });
+  validerQari();
+  oublierSource();
+  if (suite) void ouvrir(e.sourate, e.position?.sourate === e.sourate ? e.position.verset : 0);
 }
 
 // --- Écran verrouillé et notification ---

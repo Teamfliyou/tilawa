@@ -1,0 +1,7 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@android:id/background" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@drawable/w_fond" android:clipToOutline="true" android:orientation="horizontal" android:gravity="center_vertical" android:paddingStart="14dp" android:paddingEnd="8dp">
+<LinearLayout android:id="@+id/w_textes" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" >
+<TextView android:id="@+id/w_titre" style="@style/WTitre" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/w_ex_nom" />
+<TextView android:id="@+id/w_sous" style="@style/WSous" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="3dp" android:text="@string/w_ex_verset" />
+</LinearLayout>
+<ImageButton android:id="@+id/w_jouer" style="@style/WJouer" android:layout_width="40dp" android:layout_height="40dp" android:padding="12dp" android:layout_marginStart="8dp" />
+</LinearLayout>

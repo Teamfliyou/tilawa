@@ -24,6 +24,67 @@
 
         </activity>
 
+        <!-- Widgets de l'écran d'accueil -->
+
+        <activity
+            android:name=".widgets.Porte"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:taskAffinity=""
+            android:theme="@android:style/Theme.NoDisplay" />
+
+        <activity
+            android:name=".widgets.ReglageRaccourci"
+            android:exported="true"
+            android:label="@string/w_raccourci"
+            android:theme="@style/WReglage"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_CONFIGURE" />
+            </intent-filter>
+        </activity>
+
+        <service
+            android:name=".widgets.ListeService"
+            android:exported="false"
+            android:permission="android.permission.BIND_REMOTEVIEWS" />
+
+        <receiver
+            android:name=".widgets.WidgetLecteur"
+            android:exported="false"
+            android:label="@string/w_lecteur">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_lecteur" />
+        </receiver>
+
+        <receiver
+            android:name=".widgets.WidgetSourates"
+            android:exported="false"
+            android:label="@string/w_sourates">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_sourates" />
+        </receiver>
+
+        <receiver
+            android:name=".widgets.WidgetRaccourci"
+            android:exported="false"
+            android:label="@string/w_raccourci">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_raccourci" />
+        </receiver>
+
         <provider
             android:name="androidx.core.content.FileProvider"
             android:authorities="${applicationId}.fileprovider"

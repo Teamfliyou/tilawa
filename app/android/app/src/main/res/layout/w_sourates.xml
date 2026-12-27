@@ -1,0 +1,19 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@android:id/background" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@drawable/w_fond" android:clipToOutline="true" android:orientation="vertical">
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:paddingStart="14dp" android:paddingEnd="12dp" android:paddingTop="12dp">
+<ImageView android:id="@+id/w_portrait" android:layout_width="44dp" android:layout_height="44dp" android:src="@mipmap/ic_launcher_round" android:contentDescription="@null" />
+<LinearLayout android:id="@+id/w_textes" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:layout_marginStart="10dp">
+<TextView android:id="@+id/w_titre" style="@style/WTitre" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/w_ex_nom" />
+<TextView android:id="@+id/w_sous" style="@style/WSous" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="3dp" android:text="@string/w_ex_verset" />
+</LinearLayout>
+<ImageButton android:id="@+id/w_jouer" style="@style/WJouer" android:layout_width="44dp" android:layout_height="44dp" android:padding="13dp" android:layout_marginStart="8dp" />
+</LinearLayout>
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingStart="14dp" android:paddingEnd="14dp" android:paddingTop="10dp" android:paddingBottom="6dp">
+<TextView android:id="@+id/w_toutes" style="@style/WPuce" android:layout_width="wrap_content" android:layout_height="36dp" android:text="@string/w_toutes" />
+<TextView android:id="@+id/w_favoris" style="@style/WPuce" android:layout_width="wrap_content" android:layout_height="36dp" android:layout_marginStart="6dp" android:text="@string/w_favoris" />
+<TextView android:id="@+id/w_voix" style="@style/WPuce" android:layout_width="0dp" android:layout_height="36dp" android:layout_weight="1" android:layout_marginStart="6dp" android:text="@string/w_ex_qari" />
+</LinearLayout>
+<FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+<ListView android:id="@+id/w_liste" android:layout_width="match_parent" android:layout_height="match_parent" android:divider="@null" android:listSelector="@android:color/transparent" android:clipToPadding="false" android:paddingBottom="10dp" android:scrollbars="none" />
+<TextView android:id="@+id/w_vide" style="@style/WSous" android:layout_width="match_parent" android:layout_height="match_parent" android:maxLines="4" android:gravity="center" android:padding="20dp" android:text="@string/w_vide" android:visibility="gone" />
+</FrameLayout>
+</LinearLayout>

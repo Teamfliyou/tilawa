@@ -1,0 +1,24 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@android:id/background" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@drawable/w_fond" android:clipToOutline="true" android:orientation="vertical" android:paddingStart="14dp" android:paddingEnd="14dp" android:paddingTop="10dp" android:paddingBottom="14dp">
+<LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:gravity="center_vertical">
+<ImageView android:id="@+id/w_portrait" android:layout_width="56dp" android:layout_height="56dp" android:src="@mipmap/ic_launcher_round" android:contentDescription="@null" />
+<LinearLayout android:id="@+id/w_textes" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:layout_marginStart="12dp">
+<TextView android:id="@+id/w_titre" style="@style/WTitre" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/w_ex_nom" />
+<TextView android:id="@+id/w_sous" style="@style/WSous" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="3dp" android:text="@string/w_ex_verset" />
+<TextView android:id="@+id/w_qari" style="@style/WSous" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="3dp" android:text="@string/w_ex_qari" />
+</LinearLayout>
+<ImageView android:id="@+id/w_arabe" android:layout_width="wrap_content" android:layout_height="40dp" android:maxWidth="96dp" android:adjustViewBounds="true" android:layout_marginStart="8dp" android:contentDescription="@null" />
+</LinearLayout>
+<LinearLayout android:layout_width="match_parent" android:layout_height="44dp" android:gravity="center_vertical">
+<FrameLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginEnd="6dp">
+<ProgressBar android:id="@+id/w_avance" style="?android:attr/progressBarStyleHorizontal" android:layout_width="match_parent" android:layout_height="4dp" android:progressDrawable="@drawable/w_avance" android:max="100" android:progress="15" />
+</FrameLayout>
+<ImageButton android:id="@+id/w_precedent" android:layout_width="44dp" android:layout_height="44dp" android:padding="11dp" android:scaleType="fitCenter" android:background="@null" android:src="@drawable/w_precedent" android:contentDescription="@string/w_precedent" />
+<ImageButton android:id="@+id/w_jouer" style="@style/WJouer" android:layout_width="44dp" android:layout_height="44dp" android:padding="13dp"  />
+<ImageButton android:id="@+id/w_suivant" android:layout_width="44dp" android:layout_height="44dp" android:padding="11dp" android:scaleType="fitCenter" android:background="@null" android:src="@drawable/w_suivant" android:contentDescription="@string/w_suivant" />
+</LinearLayout>
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp">
+<TextView android:id="@+id/w_puce1" style="@style/WPuce" android:layout_width="0dp" android:layout_height="36dp" android:layout_weight="1" android:text="@string/w_ex_nom"  />
+<TextView android:id="@+id/w_puce2" style="@style/WPuce" android:layout_width="0dp" android:layout_height="36dp" android:layout_weight="1" android:text="@string/w_ex_nom" android:layout_marginStart="6dp" />
+<TextView android:id="@+id/w_puce3" style="@style/WPuce" android:layout_width="0dp" android:layout_height="36dp" android:layout_weight="1" android:text="@string/w_ex_nom" android:layout_marginStart="6dp" />
+</LinearLayout>
+</LinearLayout>

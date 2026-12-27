@@ -6,6 +6,7 @@ import react from '@vitejs/plugin-react';
 import { zipSync } from 'fflate';
 import { defineConfig, type Plugin } from 'vite';
 import { VitePWA } from 'vite-plugin-pwa';
+import { QARIS } from './src/qaris';
 
 // Numéro croissant : l'application Android n'installe que ce qui est plus récent qu'elle.
 const BUILD = Math.floor(Date.now() / 60_000);
@@ -41,11 +42,29 @@ function paquetAndroid(): Plugin {
   };
 }
 
+/** Les listes dont les widgets Android ont besoin avant même le premier lancement de l'application. */
+function listesWidgets(): Plugin {
+  return {
+    name: 'listes-widgets',
+    apply: 'build',
+    generateBundle() {
+      const { sourates } = JSON.parse(readFileSync(new URL('../donnees/coran-arabe.json', import.meta.url), 'utf8')) as { sourates: { numero: number; arabe: string; translitteration: string; francais: string; versets: string[] }[] };
+      this.emitFile({
+        type: 'asset', fileName: 'widgets.json', source: JSON.stringify({
+          sourates: sourates.map((s) => ({ n: s.numero, ar: s.arabe, nom: s.translitteration, fr: s.francais, v: s.versets.length })),
+          qaris: QARIS.map(({ cle, nom, lettre, teinte }) => ({ cle, nom, lettre, teinte })),
+        }),
+      });
+    },
+  };
+}
+
 export default defineConfig({
   define: { __BUILD__: JSON.stringify(BUILD) },
   server: { fs: { allow: ['..'] }, proxy: { '/api': 'http://127.0.0.1:8787' } },
   plugins: [
     react(),
+    listesWidgets(),
     VitePWA({
       registerType: 'prompt',
       injectRegister: false,
@@ -60,7 +79,7 @@ export default defineConfig({
       },
       workbox: {
         globPatterns: ['**/*.{js,css,html,json,woff2,webp,svg,png}'],
-        globIgnores: ['maj/**'],
+        globIgnores: ['maj/**', 'widgets.json'],
         maximumFileSizeToCacheInBytes: 3_000_000,
         navigateFallbackDenylist: [/^\/api\//, /^\/maj\//],
       },

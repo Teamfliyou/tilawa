@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="w_rayon">24dp</dimen>
+    <string name="w_lecteur">Lecteur</string>
+    <string name="w_lecteur_aide">La sourate en cours, avec lecture, pause et verset suivant.</string>
+    <string name="w_sourates">Toutes les sourates</string>
+    <string name="w_sourates_aide">Choisissez un récitateur et lancez une des 114 sourates.</string>
+    <string name="w_raccourci">Ma sourate</string>
+    <string name="w_raccourci_aide">Une sourate et un récitateur de votre choix, en un geste.</string>
+    <string name="w_lire">Lecture</string>
+    <string name="w_pause">Pause</string>
+    <string name="w_precedent">Verset précédent</string>
+    <string name="w_suivant">Verset suivant</string>
+    <string name="w_toutes">Toutes</string>
+    <string name="w_favoris">Favoris</string>
+    <string name="w_changer">Changer de voix</string>
+    <string name="w_vide">Aucun favori. Touchez le cœur d’une sourate dans Tilawa.</string>
+    <string name="w_reprendre">Reprendre ma lecture</string>
+    <string name="w_voix_appli">Voix de l’appli</string>
+    <string name="w_chercher">Nom ou numéro de sourate</string>
+    <string name="w_choisir">Quelle sourate lancer ?</string>
+    <string name="w_choisir_voix">Avec quelle voix ?</string>
+    <string name="w_ex_nom" translatable="false">Al-Fatihah</string>
+    <string name="w_ex_verset" translatable="false">Verset 1 sur 7</string>
+    <string name="w_ex_qari" translatable="false">Mishary Rashid Alafasy</string>
+
+    <style name="WTitre">
+        <item name="android:textColor">#F4F6FD</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:ellipsize">end</item>
+        <item name="android:includeFontPadding">false</item>
+    </style>
+    <style name="WSous">
+        <item name="android:textColor">#C3CCEA</item>
+        <item name="android:textSize">13sp</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:ellipsize">end</item>
+        <item name="android:includeFontPadding">false</item>
+    </style>
+    <style name="WPuce" parent="WSous">
+        <item name="android:textColor">#EEF1FB</item>
+        <item name="android:gravity">center</item>
+        <item name="android:background">@drawable/w_puce</item>
+        <item name="android:paddingStart">12dp</item>
+        <item name="android:paddingEnd">12dp</item>
+    </style>
+    <style name="WJouer">
+        <item name="android:background">@drawable/w_rond_or</item>
+        <item name="android:src">@drawable/w_lire</item>
+        <item name="android:scaleType">fitCenter</item>
+        <item name="android:contentDescription">@string/w_lire</item>
+    </style>
+    <style name="WReglage" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/w_nuit</item>
+        <item name="android:colorAccent">#F5CB6B</item>
+    </style>
+    <color name="w_nuit">#0E1736</color>
+</resources>

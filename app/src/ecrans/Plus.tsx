@@ -6,6 +6,7 @@ import { aller, useEtat } from '../etat';
 import { D, Trait } from '../icones';
 import { nomDe, QARIS } from '../qaris';
 import { gardees, supprimer, telecharger, TOUTES } from '../telechargements';
+import { epingler, WIDGETS, type GenreWidget } from '../widgets';
 
 export function Plus() {
   const e = useEtat(), [effacer, setEffacer] = useState('');
@@ -23,6 +24,7 @@ export function Plus() {
             {n < 114 && !vient && <button className="btn bord petit" onClick={() => void telecharger(q.cle, TOUTES)}>Télécharger</button>}</div>;
         })}
       </section>
+      {WIDGETS && <section className="carte"><h2>Widgets</h2><Widgets /></section>}
       <section className="carte apropos">
         <h2>À propos et crédits</h2>
         <h3>Récitations et minutage</h3>
@@ -41,6 +43,20 @@ export function Plus() {
       </section>
     </div></div>
   );
+}
+
+const GENRES: [GenreWidget, string, string][] = [
+  ['lecteur', 'Lecteur', 'La sourate en cours : lecture, pause, verset suivant.'],
+  ['sourates', 'Toutes les sourates', 'Choisir une voix et lancer une des 114 sourates.'],
+  ['raccourci', 'Ma sourate', 'Votre sourate et votre voix, en un geste.'],
+];
+function Widgets() {
+  const [souci, setSouci] = useState(false);
+  return <>
+    <p>Écoutez depuis votre écran d’accueil. Une fois posé, gardez le doigt sur un widget pour changer sa taille.</p>
+    {GENRES.map(([g, nom, quoi]) => <div className="stock" key={g}><span><b>{nom}</b><span>{quoi}</span></span><button className="btn bord petit" aria-label={`Ajouter le widget ${nom}`} onClick={() => void epingler(g).then((ok) => setSouci(!ok))}>Ajouter</button></div>)}
+    {souci && <p className="info" role="status">Votre téléphone ne permet pas l’ajout d’ici. Gardez le doigt sur une zone vide de l’écran d’accueil, puis touchez Widgets et Tilawa.</p>}
+  </>;
 }
 
 function Compte() {

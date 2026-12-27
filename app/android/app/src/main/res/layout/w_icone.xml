@@ -1,0 +1,7 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/w_textes" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:gravity="center">
+<FrameLayout android:layout_width="wrap_content" android:layout_height="wrap_content">
+<ImageView android:id="@+id/w_portrait" android:layout_width="48dp" android:layout_height="48dp" android:src="@mipmap/ic_launcher_round" android:contentDescription="@null" />
+<ImageView android:id="@+id/w_badge" android:layout_width="20dp" android:layout_height="20dp" android:layout_gravity="bottom|end" android:padding="5dp" android:background="@drawable/w_rond_or" android:src="@drawable/w_lire" android:contentDescription="@null" />
+</FrameLayout>
+<TextView android:id="@+id/w_titre" style="@style/WSous" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="3dp" android:gravity="center" android:textColor="#FFFFFF" android:textSize="12sp" android:shadowColor="#B0000000" android:shadowRadius="4" android:shadowDy="1" android:text="@string/w_ex_nom" />
+</LinearLayout>

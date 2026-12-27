@@ -7,6 +7,7 @@
 - 13 récitateurs, avec un extrait et une photo quand il en existe une libre de droits
 - 114 sourates, en arabe, phonétique, français et anglais
 - Écoute hors ligne, six décors animés, ou votre propre photo ou vidéo
+- Sur Android, trois widgets : lecteur, toutes les sourates, ma sourate (à partir de l'APK 1.1)
 - Compte facultatif pour retrouver favoris, réglages et position partout
 
 ## Lancer sur son ordinateur

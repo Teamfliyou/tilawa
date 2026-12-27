@@ -16,6 +16,7 @@ import { arreterExtrait, basculer, brancherMedia, sauter } from './lecteur';
 import { changer, lireEtat, regler, useEtat } from './etat';
 import { demarrerMajs } from './majs';
 import { relire } from './telechargements';
+import { brancherWidgets } from './widgets';
 
 function App() {
   const e = useEtat(), [largeur, setLargeur] = useState(innerWidth);
@@ -51,6 +52,7 @@ async function demarrer() {
   if (lireEtat().ecran === 'lecteur') changer({ ecran: 'sourates' });
   racine.render(<StrictMode><App /></StrictMode>);
   brancherMedia();
+  brancherWidgets().catch(() => { /* l'application marche sans */ });
   demarrerCompte();
   void demarrerMajs();
 }
