@@ -6,7 +6,7 @@ export type Ecran = 'qari' | 'telechargement' | 'sourates' | 'lecteur' | 'plus';
 export type Langue = 'ar' | 'ph' | 'fr' | 'en';
 export type Panneau = '' | 'fond' | 'titres' | 'lumiere';
 export interface Reglages {
-  decor: string; assombrir: number; langues: Langue[]; taille: number; place: 'centre' | 'bas';
+  decor: string; effets: 'off' | 'doux' | 'vif'; assombrir: number; langues: Langue[]; taille: number; place: 'centre' | 'bas';
   lumiere: 'mot' | 'verset' | 'off'; teinte: number; halo: number; vitesse: number;
 }
 /** `n` vaut 0 pour la basmala récitée avant la sourate. Temps en secondes. */
@@ -26,7 +26,7 @@ export interface Etat {
   maj: (() => void) | null;
 }
 
-export const REGLAGES: Reglages = { decor: 'nuit', assombrir: 30, langues: ['ar', 'fr'], taille: 100, place: 'centre', lumiere: 'mot', teinte: 0, halo: 70, vitesse: 1 };
+export const REGLAGES: Reglages = { decor: 'nuit', effets: 'doux', assombrir: 30, langues: ['ar', 'fr'], taille: 100, place: 'centre', lumiere: 'mot', teinte: 0, halo: 70, vitesse: 1 };
 const CLE = 'tilawa';
 
 const nombre = (v: unknown, min: number, max: number, defaut: number) => (typeof v === 'number' && v >= min && v <= max ? v : defaut);
@@ -36,6 +36,7 @@ export function validerReglages(x: unknown): Reglages {
   const langues = Array.isArray(r.langues) ? r.langues.filter((l) => ['ar', 'ph', 'fr', 'en'].includes(l)) : [];
   return {
     decor: ['nuit', 'ocean', 'dunes', 'brume', 'pluie', 'zellige', 'perso'].includes(r.decor ?? '') ? r.decor! : 'nuit',
+    effets: r.effets === 'off' || r.effets === 'vif' ? r.effets : 'doux',
     assombrir: nombre(r.assombrir, 0, 80, 30), langues: langues.length ? langues : ['ar', 'fr'], taille: nombre(r.taille, 70, 140, 100),
     place: r.place === 'bas' ? 'bas' : 'centre', lumiere: r.lumiere === 'verset' || r.lumiere === 'off' ? r.lumiere : 'mot',
     teinte: Math.round(nombre(r.teinte, 0, 3, 0)), halo: nombre(r.halo, 0, 100, 70), vitesse: nombre(r.vitesse, 0.5, 2, 1),

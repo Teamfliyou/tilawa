@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef, useState, type ChangeEvent, type CSSProperties } from 'react';
 import { coffre } from '../coffre';
-import { Decor, TEINTES, Vignette } from '../commun';
+import { Decor, EffetsFond, mouvementReduit, TEINTES, Vignette } from '../commun';
 import { chiffresArabes, CORAN, horloge } from '../coran';
 import { DECORS } from '../decors';
 import { aller, changer, regler, useEtat, type Panneau, type Reglages } from '../etat';
@@ -58,6 +58,7 @@ export function Lecteur({ largeur }: { largeur: number }) {
     <div className={`lecteur${ouvert ? ' ouvert' : ''}${r.place === 'bas' ? ' en-bas' : ''}`}>
       <Decor id={r.decor === 'perso' ? 'nuit' : r.decor} anime={e.joue && r.decor !== 'perso'} />
       {r.decor === 'perso' && e.perso && (e.perso.video ? <video className="plein" src={e.perso.url} autoPlay loop muted playsInline /> : <img className="plein" src={e.perso.url} alt="" />)}
+      {r.effets !== 'off' && <EffetsFond id={r.decor} force={r.effets === 'vif' ? 1 : .55} rgb={TEINTES[r.teinte]![2]} anime={e.joue} verset={`${e.sourate}:${e.i}`} mot={k} />}
       <div className="plein" style={{ background: `rgba(8,12,32,${r.assombrir / 100})` }} />
 
       <div className="scene"><div className="scene-dedans" ref={scene}>
@@ -129,6 +130,8 @@ function Volet({ nom, notes }: { nom: Panneau; notes: string[] }) {
         {e.perso && r.decor !== 'perso' && <button className="btn bord petit" onClick={() => regler({ decor: 'perso' })}>Revenir à mon fond</button>}
         <label className="importer"><Trait d={D.plus} t={18} e={2} /><span>{r.decor === 'perso' ? 'Changer mon fond' : 'Importer ma vidéo ou ma photo'}</span><input type="file" accept="video/*,image/*" onChange={(x) => void importer(x)} /></label>
         {souci && <p className="erreur">{souci}</p>}
+        <div className="curseur"><span>Effets pendant la récitation</span><Segments choix={[['off', 'Sans'], ['doux', 'Doux'], ['vif', 'Intenses']]} valeur={r.effets} quand={(effets) => regler({ effets })} /></div>
+        {r.effets !== 'off' && mouvementReduit() && <p className="aide">Votre appareil demande de réduire les animations : les effets restent éteints.</p>}
         <Curseur nom="Assombrir le fond" min={0} max={80} valeur={r.assombrir} quand={(assombrir) => regler({ assombrir })} />
       </>}
       {nom === 'titres' && <>
