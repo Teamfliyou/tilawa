@@ -5,7 +5,6 @@ import './style.css';
 import { StrictMode, useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { coffre } from './coffre';
-import { demarrerCompte } from './compte';
 import { chargerCoran } from './coran';
 import { Choix } from './ecrans/Choix';
 import { Lecteur } from './ecrans/Lecteur';
@@ -55,7 +54,8 @@ async function demarrer() {
   racine.render(<StrictMode><App /></StrictMode>);
   brancherMedia();
   brancherWidgets().catch(() => { /* l'application marche sans */ });
-  demarrerCompte();
+  // L'ancienne version proposait un compte : on efface sa session gardée sur l'appareil.
+  localStorage.removeItem('tilawa-session'); localStorage.removeItem('tilawa-compte');
   void demarrerMajs();
 }
 demarrer().catch(() => racine.render(<main className="app panne"><h1>Tilawa ne démarre pas</h1><p>Vérifiez votre connexion, puis rechargez la page.</p><button className="btn principal" onClick={() => location.reload()}>Recharger</button></main>));

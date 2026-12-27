@@ -55,15 +55,15 @@ https://api-docs.quran.foundation/legal/developer-terms/
 8. Android : lecture écran verrouillé, commandes dans la notification, pause lors d'un appel.
 9. Page « À propos » avec tous les crédits et licences.
 
-Décision du 27/12/2026 : compte **facultatif** (Supabase, projet `tilawa`, Paris) pour synchroniser favoris, réglages et position. Sans compte, tout reste sur l'appareil. Aucun suivi : l'usage d'une application religieuse est une donnée sensible.
+Décision du 27/12/2026 : **pas de compte ni de connexion** (le compte facultatif Supabase a été retiré). Tout reste sur l'appareil. Aucun suivi : l'usage d'une application religieuse est une donnée sensible.
 
 ## État au 27/12/2026
 
-- Fait : écrans, serveur, 13 qaris, 114 sourates, traductions, hors ligne, compte, APK de test compilé (outils dans `D:\dev\android`), installé sur un téléphone, mise à jour automatique confirmée ; écran éteint, appel et mode avion pas encore vérifiés.
+- Fait : écrans, serveur, 13 qaris, 114 sourates, traductions, hors ligne, APK de test compilé (outils dans `D:\dev\android`), installé sur un téléphone, mise à jour automatique confirmée ; écran éteint, appel et mode avion pas encore vérifiés.
 - L'audio passe par l'API publique de Quran.com, sans clé. Avant toute diffusion : demander les identifiants Quran Foundation et adapter `serveur/src/sources.ts`, seul fichier concerné. Vérifier aussi la règle « Content Sync » pour le minutage gardé hors ligne.
 - Saad Al-Ghamdi et Maher Al-Muaiqly : pas de minutage mot à mot, pas de photo libre trouvée (idem pour Ash-Shatri, Ar-Rifai, At-Tunaiji et Al-Jalil). Leur minutage du verset 1 semble inclure la basmala.
 - Mises à jour : un envoi sur `main` republie le site (Vercel) et le paquet `maj/tilawa.zip` que l'application Android installe toute seule. Recompiler seulement si `app/android/`, `app/capacitor.config.json` ou un module Capacitor change.
-- Le dépôt est public : aucun secret dedans. La clé Supabase `sb_publishable_` est publique par conception, la sécurité vient des règles RLS (`supabase/migrations/`).
+- Le dépôt est public : aucun secret dedans. Le projet Supabase `tilawa` et `supabase/migrations/` datent de l'ancien compte : l'application ne s'en sert plus.
 - Widgets Android (version 1.1, `versionCode` 2) : publiés le 27/12/2026, essayés sur Android 15 virtuel (`WidgetsTest`), pas encore sur un vrai téléphone. Partie native dans `app/android/app/src/main/java/fr/teamfliyou/tilawa/widgets/`, partie web dans `app/src/widgets.ts`. Ils n'arrivent sur un téléphone qu'avec un nouvel APK, pas par la mise à jour automatique.
 
 ## Vérifications

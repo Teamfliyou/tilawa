@@ -145,13 +145,11 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border:0;border-radiu
 .teintes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.teintes button{min-height:84px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;border:1.5px solid transparent;border-radius:14px;font-size:14px;font-weight:500;padding:0}.teintes .on{border-color:var(--clair)}.teintes i{width:26px;height:26px;border-radius:50%}
 .notes{display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--doux);white-space:pre-line}
 
-/* Compte, stockage, crédits */
+/* Réglages, stockage, crédits */
 .plus{max-width:760px}.plus-tete{display:flex;align-items:center;gap:14px}.plus-tete h1{font-size:30px}
 .carte{background:var(--bleu);border-radius:20px;padding:22px 24px;display:flex;flex-direction:column;gap:12px}.carte p,.carte li{color:var(--doux)}.carte ul{margin:0;padding-left:18px}.carte .erreur{color:#FFC4CE;justify-content:flex-start}.carte .info{color:#B7EFD8}
 .apropos h3{margin-top:6px}
 .stock{display:flex;align-items:center;flex-wrap:wrap;gap:10px 14px}.stock>span:nth-child(2){flex:1 1 170px;display:flex;flex-direction:column}.stock b{font-weight:600}.stock span span{font-size:14px;color:var(--gris)}
-.formulaire{display:flex;flex-direction:column;gap:12px;max-width:440px}.formulaire label{display:flex;flex-direction:column;gap:6px;font-size:15px;font-weight:500;outline:0}
-.formulaire input{min-height:48px;padding:0 14px;border-radius:12px;border:1px solid var(--ligne);background:var(--nuit);color:var(--texte);font-size:16px}
 .panne{display:grid;place-content:center;justify-items:center;gap:16px;text-align:center;padding:24px}
 
 @media (max-width:1023px){

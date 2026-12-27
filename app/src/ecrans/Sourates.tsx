@@ -38,7 +38,7 @@ export function Sourates() {
           <label className="recherche"><Loupe /><input type="search" value={cherche} onChange={(x) => setCherche(x.target.value)} aria-label="Chercher une sourate" placeholder="Nom, numéro ou الاسم" /></label>
           <div className="biblio-droite">
             <button className="pilule" onClick={() => aller('qari')} aria-label={`Changer de qari, actuel : ${q.nom}`}><Portrait qari={q} taille={38} /><span className="long">{nomDe(q)}</span><span className="court">{nomDe(q).split(' ').at(-1)}</span></button>
-            <button className="rond bord" onClick={() => aller('plus')} aria-label="Compte, stockage et à propos"><Trait d={D.menu} /></button>
+            <button className="rond bord" onClick={() => aller('plus')} aria-label="Réglages, stockage et à propos"><Trait d={D.menu} /></button>
           </div>
         </header>
 

@@ -14,7 +14,7 @@ export interface Verset { n: number; ar: string[]; de: number; a: number; mots: 
 export interface Position { sourate: number; verset: number }
 
 export interface Etat {
-  ecran: Ecran; qari: string; favoris: number[]; reglages: Reglages; position: Position | null; modifieLe: number;
+  ecran: Ecran; qari: string; favoris: number[]; reglages: Reglages; position: Position | null;
   sourate: number; versets: Verset[]; textes: Textes | null;
   joue: boolean; charge: boolean; erreur: string; repete: boolean;
   i: number; mot: number; temps: number; duree: number;
@@ -22,7 +22,6 @@ export interface Etat {
   extrait: { cle: string; mot: number; v: number; part: number; versets: Verset[] } | null;
   locaux: Record<string, number>;
   tel: { cle: string; actif: boolean; sourate: number; part: number; file: number[]; erreur: string } | null;
-  compte: { email: string } | null; synchro: '' | 'encours' | 'ok' | 'erreur'; nouveauMotDePasse: boolean;
   maj: (() => void) | null;
   /** Un APK plus récent existe : `annonce` montre le bandeau, `dispo` seulement la section des réglages. */
   apk: '' | 'dispo' | 'annonce';
@@ -32,7 +31,7 @@ export const REGLAGES: Reglages = { decor: 'nuit', effets: 'doux', assombrir: 30
 const CLE = 'tilawa';
 
 const nombre = (v: unknown, min: number, max: number, defaut: number) => (typeof v === 'number' && v >= min && v <= max ? v : defaut);
-/** Remet d'aplomb des réglages venus du stockage ou de la base. */
+/** Remet d'aplomb des réglages venus du stockage. */
 export function validerReglages(x: unknown): Reglages {
   const r = (x && typeof x === 'object' ? x : {}) as Partial<Reglages>;
   const langues = Array.isArray(r.langues) ? r.langues.filter((l) => ['ar', 'ph', 'fr', 'en'].includes(l)) : [];
@@ -56,9 +55,9 @@ const position = validerPosition(m.position);
 
 let etat: Etat = {
   ecran: m.qari ? 'sourates' : 'qari', qari: QARIS.some((q) => q.cle === m.qari) ? (m.qari as string) : QARIS[0]!.cle,
-  favoris: validerFavoris(m.favoris), reglages: validerReglages(m.reglages), position, modifieLe: Number(m.modifieLe) || 0,
+  favoris: validerFavoris(m.favoris), reglages: validerReglages(m.reglages), position,
   sourate: position?.sourate ?? 1, versets: [], textes: null, joue: false, charge: false, erreur: '', repete: false, i: 0, mot: -1, temps: 0, duree: 0,
-  panneau: '', epure: false, perso: null, extrait: null, locaux: {}, tel: null, compte: null, synchro: '', nouveauMotDePasse: false, maj: null, apk: '',
+  panneau: '', epure: false, perso: null, extrait: null, locaux: {}, tel: null, maj: null, apk: '',
 };
 const abonnes = new Set<() => void>();
 export const lireEtat = () => etat;
@@ -66,17 +65,14 @@ export const abonner = (f: () => void) => { abonnes.add(f); return () => { abonn
 
 const GARDES = ['favoris', 'reglages', 'position', 'qari'] as const;
 let choisi = !!m.qari;
-export function changer(p: Partial<Etat>, venuDuCompte = false) {
+export function changer(p: Partial<Etat>) {
   etat = { ...etat, ...p };
-  if (GARDES.some((k) => k in p)) {
-    if ('position' in p || 'favoris' in p || 'reglages' in p) if (!venuDuCompte) etat.modifieLe = Date.now();
-    sauver();
-  }
+  if (GARDES.some((k) => k in p)) sauver();
   abonnes.forEach((f) => f());
 }
 function sauver() {
-  const { favoris, reglages, position, modifieLe, qari } = etat;
-  try { localStorage.setItem(CLE, JSON.stringify({ favoris, reglages, position, modifieLe, ...(choisi ? { qari } : {}) })); } catch { /* stockage plein ou bloqué */ }
+  const { favoris, reglages, position, qari } = etat;
+  try { localStorage.setItem(CLE, JSON.stringify({ favoris, reglages, position, ...(choisi ? { qari } : {}) })); } catch { /* stockage plein ou bloqué */ }
 }
 /** Le qari n'est retenu qu'après validation, pour revoir l'accueil tant qu'on n'a pas choisi. */
 export const validerQari = () => { choisi = true; sauver(); };

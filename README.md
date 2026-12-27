@@ -8,7 +8,7 @@
 - 114 sourates, en arabe, phonétique, français et anglais
 - Écoute hors ligne, six décors animés, ou votre propre photo ou vidéo
 - Sur Android, trois widgets : lecteur, toutes les sourates, ma sourate (à partir de l'APK 1.1)
-- Compte facultatif pour retrouver favoris, réglages et position partout
+- Sans compte ni inscription : tout reste sur l’appareil
 
 ## Lancer sur son ordinateur
 
@@ -68,14 +68,14 @@ npm run android
 | `serveur/` | Le serveur Node.js (Fastify) : minutage et traductions |
 | `api/` | Le même serveur, version Vercel |
 | `donnees/` | Le texte du Coran, à ne jamais modifier (`npm run verifier`) |
-| `supabase/` | La base de données et ses règles de sécurité |
+| `supabase/` | La base de l’ancien compte, que l’application n’utilise plus |
 | `design/` | La maquette d'origine |
 
 | Donnée | Où elle est gardée |
 |---|---|
 | Code | GitHub |
 | Audio | Chez QuranicAudio ; sur l'appareil si on le télécharge |
-| Favoris, réglages, position | Sur l'appareil ; chez Supabase si on crée un compte |
+| Favoris, réglages, position | Sur l'appareil |
 
 ## Ajouter une photo de récitateur
 

@@ -10,7 +10,3 @@ export const APK_VERSION = 2;
 export const APK_ADRESSE = 'https://github.com/Teamfliyou/tilawa/releases/latest/download/tilawa.apk';
 export const NATIF = Capacitor.isNativePlatform();
 export const API = NATIF ? SITE : '';
-
-// Clé publique par conception : ce sont les règles RLS de la base qui protègent les données.
-export const SUPABASE_URL = 'https://gwvaltrkphxzqjfdsbcw.supabase.co';
-export const SUPABASE_CLE = 'sb_publishable_zPbvp4U41Updtii4Q9XIXA_eqNlBn-I';
