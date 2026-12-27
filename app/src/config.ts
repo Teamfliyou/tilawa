@@ -4,7 +4,7 @@ declare const __BUILD__: number;
 export const BUILD = __BUILD__;
 
 /** Adresse du site : l'application Android y lit l'API et ses mises à jour. */
-export const SITE = 'https://tilawa.vercel.app';
+export const SITE = 'https://tilawa-tan.vercel.app';
 export const NATIF = Capacitor.isNativePlatform();
 export const API = NATIF ? SITE : '';
 
