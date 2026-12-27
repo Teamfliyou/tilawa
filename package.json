@@ -1,0 +1,17 @@
+{
+  "name": "tilawa",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "workspaces": ["app", "serveur"],
+  "scripts": {
+    "dev": "concurrently -k -n serveur,app \"npm run dev -w serveur\" \"npm run dev -w app\"",
+    "build": "npm run build -w app",
+    "start": "npm run start -w serveur",
+    "typecheck": "npm run typecheck -w app && npm run typecheck -w serveur",
+    "verifier": "node donnees/verifier.mjs",
+    "android": "npm run android -w app"
+  },
+  "devDependencies": { "concurrently": "^10.0.0", "typescript": "~5.9.0" }
+}

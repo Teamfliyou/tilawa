@@ -1,0 +1,57 @@
+import '@fontsource-variable/instrument-sans';
+import '@fontsource/amiri/700.css';
+import '@fontsource/amiri-quran';
+import './style.css';
+import { StrictMode, useEffect, useState } from 'react';
+import { createRoot } from 'react-dom/client';
+import { coffre } from './coffre';
+import { demarrerCompte } from './compte';
+import { chargerCoran } from './coran';
+import { Choix } from './ecrans/Choix';
+import { Lecteur } from './ecrans/Lecteur';
+import { Plus } from './ecrans/Plus';
+import { Sourates } from './ecrans/Sourates';
+import { Telechargement } from './ecrans/Telechargement';
+import { arreterExtrait, basculer, brancherMedia, sauter } from './lecteur';
+import { changer, lireEtat, regler, useEtat } from './etat';
+import { demarrerMajs } from './majs';
+import { relire } from './telechargements';
+
+function App() {
+  const e = useEtat(), [largeur, setLargeur] = useState(innerWidth);
+  useEffect(() => { const f = () => setLargeur(innerWidth); addEventListener('resize', f); return () => removeEventListener('resize', f); }, []);
+  useEffect(() => { if (e.ecran !== 'qari') arreterExtrait(); }, [e.ecran]);
+  return (
+    <main className="app">
+      {e.ecran === 'qari' && <Choix />}
+      {e.ecran === 'telechargement' && <Telechargement />}
+      {e.ecran === 'sourates' && <Sourates />}
+      {e.ecran === 'lecteur' && <Lecteur largeur={largeur} />}
+      {e.ecran === 'plus' && <Plus />}
+      {e.maj && e.ecran !== 'lecteur' && <div className="maj" role="status"><span>Une nouvelle version est prête.</span><button className="btn principal petit" onClick={e.maj}>Mettre à jour</button><button className="lien" onClick={() => changer({ maj: null })}>Plus tard</button></div>}
+    </main>
+  );
+}
+
+addEventListener('keydown', (k) => {
+  if (lireEtat().ecran !== 'lecteur' || (k.target as HTMLElement).closest('input, textarea')) return;
+  if (k.code === 'Space') { if ((k.target as HTMLElement).closest('button')) return; k.preventDefault(); basculer(); }
+  else if (k.code === 'ArrowLeft') sauter(-1);
+  else if (k.code === 'ArrowRight') sauter(1);
+  else if (k.code === 'Escape') changer({ panneau: '', epure: false });
+});
+
+const racine = createRoot(document.getElementById('root')!);
+async function demarrer() {
+  await chargerCoran();
+  await relire();
+  const fond = await coffre.lire<Blob>('divers', 'fond').catch(() => undefined);
+  if (fond) changer({ perso: { url: URL.createObjectURL(fond), video: fond.type.startsWith('video/') } });
+  else if (lireEtat().reglages.decor === 'perso') regler({ decor: 'nuit' });
+  if (lireEtat().ecran === 'lecteur') changer({ ecran: 'sourates' });
+  racine.render(<StrictMode><App /></StrictMode>);
+  brancherMedia();
+  demarrerCompte();
+  void demarrerMajs();
+}
+demarrer().catch(() => racine.render(<main className="app panne"><h1>Tilawa ne démarre pas</h1><p>Vérifiez votre connexion, puis rechargez la page.</p><button className="btn principal" onClick={() => location.reload()}>Recharger</button></main>));

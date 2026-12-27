@@ -1,0 +1,10 @@
+{
+  "appId": "fr.teamfliyou.tilawa",
+  "appName": "Tilawa",
+  "webDir": "dist",
+  "backgroundColor": "#0E1736",
+  "android": { "backgroundColor": "#0E1736" },
+  "plugins": {
+    "CapacitorUpdater": { "autoUpdate": "off", "statsUrl": "", "channelUrl": "", "updateUrl": "" }
+  }
+}

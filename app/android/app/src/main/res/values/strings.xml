@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Tilawa</string>
+    <string name="title_activity_main">Tilawa</string>
+    <string name="package_name">fr.teamfliyou.tilawa</string>
+    <string name="custom_url_scheme">fr.teamfliyou.tilawa</string>
+</resources>

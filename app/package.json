@@ -1,0 +1,35 @@
+{
+  "name": "tilawa-app",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "typecheck": "tsc --noEmit",
+    "android": "vite build && cap sync android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^9.2.1",
+    "@capacitor/core": "^9.2.1",
+    "@capacitor/file-transfer": "^3.0.2",
+    "@capacitor/filesystem": "^9.0.0",
+    "@capgo/capacitor-media-session": "^9.0.4",
+    "@capgo/capacitor-updater": "^9.1.9",
+    "@fontsource-variable/instrument-sans": "^6.0.0",
+    "@fontsource/amiri": "^6.0.0",
+    "@fontsource/amiri-quran": "^6.0.0",
+    "@supabase/supabase-js": "^2.121.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^9.2.1",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "fflate": "^0.8.2",
+    "vite": "^8.4.6",
+    "vite-plugin-pwa": "^2.0.0"
+  }
+}

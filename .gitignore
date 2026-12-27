@@ -1,0 +1,15 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+.vercel/
+*.keystore
+*.jks
+*.apk
+*.aab
+.DS_Store
+
+# Textes provisoires de la maquette : à ne pas diffuser
+donnees/titres-provisoires.json
+design/ecrans/quran.js

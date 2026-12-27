@@ -1,0 +1,74 @@
+# Tilawa
+
+Écouter le Coran, avec la lumière qui suit chaque mot récité. Site web et application Android, un seul code.
+
+- 8 récitateurs, avec leur photo et un extrait
+- 114 sourates, en arabe, phonétique, français et anglais
+- Écoute hors ligne, six décors animés, ou votre propre photo ou vidéo
+- Compte facultatif pour retrouver favoris, réglages et position partout
+
+## Lancer sur son ordinateur
+
+Il faut [Node.js 24](https://nodejs.org).
+
+```powershell
+npm install
+npm run build
+npm start
+```
+
+Puis ouvrir http://localhost:8787. Pendant qu'on modifie le code, `npm run dev` recharge la page tout seul.
+
+## Publier une mise à jour
+
+```powershell
+git add -A
+git commit -m "Ce que j'ai changé"
+git push
+```
+
+| | Ce qui se passe |
+|---|---|
+| Site | Vercel le republie en une ou deux minutes. Les visiteurs voient « Une nouvelle version est prête ». |
+| Android | L'application télécharge la nouvelle version à son ouverture et l'installe au démarrage suivant, sans repasser par l'APK. |
+
+Il faut recompiler l'APK seulement si on touche à `app/android/`, à `app/capacitor.config.json` ou à un module `@capacitor` ou `@capgo`.
+
+## Compiler l'application Android
+
+1. Installer [Android Studio](https://developer.android.com/studio) (il apporte Java 21) et, dans **SDK Manager**, la plateforme **Android API 37**.
+2. Préparer les fichiers :
+
+```powershell
+npm install
+npm run android
+```
+
+3. Dans Android Studio, ouvrir le dossier `app/android` et attendre la fin de « Gradle Sync ».
+4. Essayer : brancher le téléphone, débogage USB activé, puis ▶.
+5. Créer le fichier à installer : **Build > Generate Signed App Bundle or APK > APK**. Garder précieusement la clé de signature (`.jks`) et son mot de passe, hors de ce dossier : sans elle, plus de mise à jour possible de l'APK.
+
+## Où est quoi
+
+| Dossier | Contenu |
+|---|---|
+| `app/` | L'application (React, TypeScript, Vite) et `app/android/` |
+| `serveur/` | Le serveur Node.js (Fastify) : minutage et traductions |
+| `api/` | Le même serveur, version Vercel |
+| `donnees/` | Le texte du Coran, à ne jamais modifier (`npm run verifier`) |
+| `supabase/` | La base de données et ses règles de sécurité |
+| `design/` | La maquette d'origine |
+
+| Donnée | Où elle est gardée |
+|---|---|
+| Code | GitHub |
+| Audio | Chez QuranicAudio ; sur l'appareil si on le télécharge |
+| Favoris, réglages, position | Sur l'appareil ; chez Supabase si on crée un compte |
+
+## Ajouter une photo de récitateur
+
+Déposer une image carrée `app/public/qaris/<cle>.webp`, puis remplir `photo` (auteur, licence, lien) dans `app/src/qaris.ts`. N'utiliser que des photos libres de droits.
+
+## Crédits
+
+Récitations et minutage : Quran Foundation (Quran.com) et QuranicAudio. Texte arabe et traductions : QuranEnc.com (Rachid Maach, Rowwad Translation Center). Photos : Wikimedia Commons, détail et licences dans la page « À propos ». Polices : Amiri et Instrument Sans (SIL OFL).
